@@ -8,12 +8,40 @@ Le VPS sert directement le dépôt Git via un volume Docker :
 /opt/sites/maxsolving/maxsolving  →  /usr/share/nginx/html
 ```
 
-## 1. Déploiement automatique via GitHub Actions
+## 1. Déploiement automatique
 
-Le workflow `.github/workflows/deploy.yml` se déclenche à chaque push sur
-`main` (ou manuellement depuis l’onglet **Actions**).
+### Option A — le VPS tire les mises à jour (actif)
 
-Il effectue :
+Un minuteur systemd (`maxsolving-deploy.timer`) exécute toutes les deux minutes
+le script `deploy/deploy.sh`. Le script fait un `git fetch` sur le dépôt GitHub
+public, compare le commit local à `origin/main` et ne fait rien si le site est
+déjà à jour. Sinon il applique `git reset --hard`, installe la configuration
+Nginx / Docker Compose puis recharge le conteneur.
+
+C’est cette méthode qui est configurée sur le serveur : aucun secret GitHub
+n’est nécessaire, et un simple `git push` sur `main` suffit à mettre le site en
+ligne.
+
+Installation du minuteur sur le VPS :
+
+```bash
+sudo install -m 644 deploy/maxsolving-deploy.service /etc/systemd/system/
+sudo install -m 644 deploy/maxsolving-deploy.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now maxsolving-deploy.timer
+```
+
+Vérifier : `systemctl list-timers maxsolving-deploy.timer` et
+`journalctl -u maxsolving-deploy.service -n 50`.
+
+### Option B — GitHub Actions pousse vers le VPS
+
+Le fichier `deploy/github-actions-deploy.yml` est prêt à être copié en
+`.github/workflows/deploy.yml`. Il ne peut être poussé qu’avec un jeton GitHub
+disposant du scope **workflow** (ou via l’interface web GitHub).
+
+Le workflow se déclenche à chaque push sur `main` (ou manuellement depuis
+l’onglet **Actions**). Il effectue :
 
 1. la génération des pages avec `node tools/build-pages.mjs` ;
 2. la vérification que les pages générées sont bien commitées ;

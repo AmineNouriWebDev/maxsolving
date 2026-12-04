@@ -1,0 +1,13 @@
+[Unit]
+Description=MaxSolving — déploiement automatique depuis GitHub
+Documentation=file:///opt/sites/maxsolving/maxsolving/deploy/README.md
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/opt/sites/maxsolving/maxsolving
+ExecStart=/bin/bash /opt/sites/maxsolving/maxsolving/deploy/deploy.sh
+TimeoutStartSec=600
+Nice=10

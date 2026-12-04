@@ -1,0 +1,12 @@
+[Unit]
+Description=Vérifie toutes les 2 minutes les mises à jour MaxSolving sur GitHub
+Documentation=file:///opt/sites/maxsolving/maxsolving/deploy/README.md
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=2min
+AccuracySec=15s
+Unit=maxsolving-deploy.service
+
+[Install]
+WantedBy=timers.target
