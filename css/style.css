@@ -463,6 +463,15 @@ body.menu-open {
   animation: modal-appear 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
+@media (min-width: 768px) {
+  #sarah-modal {
+    height: min(600px, calc(100vh - 3rem));
+    height: min(600px, calc(100dvh - 3rem));
+    max-height: calc(100vh - 3rem);
+    max-height: calc(100dvh - 3rem);
+  }
+}
+
 @keyframes modal-appear {
   from {
     opacity: 0;
