@@ -1,0 +1,26 @@
+services:
+  maxsolving-site:
+    image: nginx:alpine
+    container_name: maxsolving-site
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      # HTTP -> HTTPS
+      - "traefik.http.routers.maxsolving-http.entrypoints=web"
+      - "traefik.http.routers.maxsolving-http.rule=Host(`maxsolving.com`) || Host(`www.maxsolving.com`)"
+      - "traefik.http.routers.maxsolving-http.middlewares=redirect-to-https"
+      # HTTPS
+      - "traefik.http.routers.maxsolving-https.entrypoints=websecure"
+      - "traefik.http.routers.maxsolving-https.rule=Host(`maxsolving.com`) || Host(`www.maxsolving.com`)"
+      - "traefik.http.routers.maxsolving-https.tls=true"
+      - "traefik.http.routers.maxsolving-https.tls.certresolver=myresolver"
+      - "traefik.http.services.maxsolving.loadbalancer.server.port=80"
+    volumes:
+      - "/opt/sites/maxsolving/maxsolving:/usr/share/nginx/html:ro"
+      - "/opt/docker/sites/maxsolving/nginx.conf:/etc/nginx/conf.d/default.conf:ro"
+    networks:
+      - traefik-network
+
+networks:
+  traefik-network:
+    external: true

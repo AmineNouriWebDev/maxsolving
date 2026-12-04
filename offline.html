@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hors ligne | MaxSolving</title>
+  <meta name="description" content="Vous êtes actuellement hors ligne. Reconnectez-vous pour accéder au site MaxSolving." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#030014" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="stylesheet" href="/css/pages.css" />
+  <style>
+    .offline-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+    }
+    .offline-card {
+      width: min(100%, 640px);
+      padding: clamp(28px, 5vw, 52px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .offline-card img {
+      height: 42px;
+      width: auto;
+      margin: 0 auto 28px;
+    }
+    .offline-card h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 14px;
+    }
+    .offline-card p {
+      color: var(--muted);
+      margin: 0 auto 26px;
+      max-width: 46ch;
+    }
+    .offline-card .hero-actions {
+      justify-content: center;
+    }
+    .offline-note {
+      margin-top: 26px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body class="site-page">
+  <main class="offline-wrap">
+    <div class="offline-card">
+      <img src="/img/logo2.png" alt="MaxSolving" width="194" height="40" />
+      <h1>Vous êtes hors ligne</h1>
+      <p>
+        Pas de connexion internet pour le moment. Certaines pages déjà visitées restent
+        accessibles, mais les formulaires et les contenus en direct nécessitent une connexion.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="/">Retour à l’accueil</a>
+        <a class="btn btn--ghost" href="/contact/">Page contact</a>
+      </div>
+      <p class="offline-note">
+        Astuce : installez l’application MaxSolving pour accéder plus rapidement au site
+        depuis votre écran d’accueil.
+      </p>
+    </div>
+  </main>
+</body>
+</html>

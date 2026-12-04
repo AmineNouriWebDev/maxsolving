@@ -5,6 +5,6 @@ Website: https://maxsolving.com
 Twitter: @maxsolving
 
 /* SITE */
-Last update: 2026-01-01
-Standards: HTML5, CSS3
-Components: Three.js, Tailwind CSS, Swiper
+Last update: 2026-12-04
+Standards: HTML5, CSS3, SEO, RGPD
+Components: Three.js, Tailwind CSS, n8n, Google Analytics 4, PWA

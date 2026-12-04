@@ -1,4 +1,4 @@
-# Robots.txt optimisé pour MaxSolving - 2025
+# Robots.txt optimisé pour MaxSolving - 2026
 # Conforme aux dernières recommandations Google
 
 # Règles pour tous les robots
@@ -63,5 +63,5 @@ Sitemap: https://maxsolving.com/sitemap.xml
 # Sitemap du blog (si disponible)
 Sitemap: https://blog.maxsolving.com/sitemap.xml
 
-# Note: Mise à jour le 29/12/2025
+# Note: Mise à jour le 04/12/2026
 # Contact: contact@maxsolving.com

@@ -24,7 +24,7 @@ function showToast(message, type = 'info', duration = 5000) {
         position: "right",
         className: className,
         stopOnFocus: true,
-        escapeMarkup: false
+        escapeMarkup: true
     }).showToast();
 }
 
@@ -47,80 +47,119 @@ function router(pageId) {
 function toggleMobileMenu() {
     const menu = document.getElementById('mobile-menu');
     const overlay = document.getElementById('mobile-overlay');
-    
+    const button = document.getElementById('mobile-menu-button');
+
+    if (!menu || !overlay) return;
+
     menu.classList.toggle('open');
     overlay.classList.toggle('active');
-    
+
+    const isOpen = menu.classList.contains('open');
+    if (button) button.setAttribute('aria-expanded', String(isOpen));
+
     // Empêcher le scroll du body quand le menu est ouvert
-    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
-}
+    document.body.style.overflow = isOpen ? 'hidden' : '';
 
-// === 3. MULTI-STEP FORM ===
-function nextStep(stepNumber) {
-    // Hide all steps
-    document.querySelectorAll('.step-content').forEach(s => s.classList.remove('active'));
-    // Show current
-    document.getElementById('step' + stepNumber).classList.add('active');
-
-    // Update Progress Bar
-    const bar = document.getElementById('progress-bar');
-    const indicators = document.querySelectorAll('.step-indicator');
-
-    if (stepNumber === 1) {
-        bar.style.width = "33%";
-        indicators[0].classList.add('bg-primary', 'text-black'); indicators[0].classList.remove('bg-gray-800', 'text-gray-400');
-        indicators[1].classList.remove('bg-primary', 'text-black'); indicators[1].classList.add('bg-gray-800', 'text-gray-400');
-        indicators[2].classList.remove('bg-primary', 'text-black'); indicators[2].classList.add('bg-gray-800', 'text-gray-400');
-    } else if (stepNumber === 2) {
-        bar.style.width = "66%";
-        indicators[1].classList.add('bg-primary', 'text-black'); indicators[1].classList.remove('bg-gray-800', 'text-gray-400');
-        indicators[2].classList.remove('bg-primary', 'text-black'); indicators[2].classList.add('bg-gray-800', 'text-gray-400');
-    } else if (stepNumber === 3) {
-        bar.style.width = "100%";
-        indicators[1].classList.add('bg-primary', 'text-black');
-        indicators[2].classList.add('bg-primary', 'text-black'); indicators[2].classList.remove('bg-gray-800', 'text-gray-400');
+    if (isOpen) {
+        menu.querySelector('a, button')?.focus();
     }
 }
 
-// === 4. SWIPER JS INIT ===
-document.addEventListener('DOMContentLoaded', function () {
-    var swiper = new Swiper(".mySwiper", {
-        slidesPerView: 1,
-        spaceBetween: 30,
-        loop: true,
-        pagination: {
-            el: ".swiper-pagination",
-            clickable: true,
-        },
-        breakpoints: {
-            768: {
-                slidesPerView: 1.2,
-                centeredSlides: true,
-            }
-        }
-    });
-});
+// === 3. CONTACT FORM HANDLING ===
+const MAXSOLVING_WEBHOOK = 'https://n8n.deposark.com/webhook/contact-maxsolving';
 
-// === 5. CONTACT FORM HANDLING ===
 document.addEventListener('DOMContentLoaded', function() {
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
+        contactForm.addEventListener('submit', async function(e) {
             e.preventDefault();
-            
-            // Simulation d'envoi - À remplacer par un vrai envoi
+
             const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const status = document.getElementById('contact-status');
             const originalText = submitBtn.textContent;
-            
+
+            // Honeypot : si un robot remplit ce champ caché, on ignore.
+            if (document.getElementById('contact-website')?.value) {
+                return;
+            }
+
+            const payload = {
+                form_type: 'contact',
+                source: 'contact-maxsolving',
+                nom: document.getElementById('contact-nom')?.value.trim() || '',
+                email: document.getElementById('contact-email')?.value.trim() || '',
+                telephone: '',
+                entreprise: '',
+                sujet: document.getElementById('contact-sujet')?.value.trim() || '',
+                message: document.getElementById('contact-message')?.value.trim() || '',
+                consentement: document.getElementById('contact-consent')?.checked ? 'Oui' : 'Non',
+                url_page: window.location.href,
+                date_soumission: new Date().toISOString()
+            };
+
+            // Champs de compatibilité avec le pipeline n8n existant.
+            payload.description = payload.message;
+            payload.objectif = payload.sujet;
+            payload.modele_service_label = 'Contact — ' + payload.sujet;
+            payload.types_projet = ['Contact'];
+            payload.budget = 'Non applicable';
+            payload.delai = 'Non applicable';
+
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email);
+
+            if (!payload.nom || !emailOk || !payload.sujet || !payload.message) {
+                if (status) {
+                    status.textContent = 'Merci de remplir tous les champs obligatoires avec un email valide.';
+                    status.className = 'text-sm text-red-400';
+                    status.classList.remove('hidden');
+                }
+                return;
+            }
+
+            if (payload.consentement !== 'Oui') {
+                if (status) {
+                    status.textContent = 'Merci d’accepter l’utilisation de vos informations pour répondre à votre demande.';
+                    status.className = 'text-sm text-red-400';
+                    status.classList.remove('hidden');
+                }
+                return;
+            }
+
             submitBtn.textContent = 'Envoi en cours...';
             submitBtn.disabled = true;
-            
-            setTimeout(() => {
-                showToast('✅ Message envoyé avec succès ! Nous vous recontacterons dans les 24h.', 'success', 4000);
+            if (status) status.classList.add('hidden');
+
+            try {
+                const response = await fetch(MAXSOLVING_WEBHOOK, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+
+                showToast('✅ Message envoyé ! Nous vous répondons sous 24h.', 'success', 5000);
+                if (status) {
+                    status.textContent = 'Message envoyé. Merci, nous vous répondons sous 24h.';
+                    status.className = 'text-sm text-green-400';
+                    status.classList.remove('hidden');
+                }
+                if (window.trackEvent) window.trackEvent('contact_submit', { method: 'form' });
                 contactForm.reset();
+            } catch (error) {
+                console.error('Contact form error:', error);
+                showToast('❌ Envoi impossible. Écrivez-nous directement par email ou WhatsApp.', 'error', 6000);
+                if (status) {
+                    status.innerHTML = 'Envoi impossible pour le moment. Écrivez-nous à ' +
+                        '<a class="text-primary underline" href="mailto:contact@maxsolving.com?subject=Demande%20depuis%20le%20site">contact@maxsolving.com</a>' +
+                        ' ou sur <a class="text-primary underline" href="https://wa.me/21626067067" target="_blank" rel="noopener noreferrer">WhatsApp</a>.';
+                    status.className = 'text-sm text-red-400';
+                    status.classList.remove('hidden');
+                }
+            } finally {
                 submitBtn.textContent = originalText;
                 submitBtn.disabled = false;
-            }, 2000);
+            }
         });
     }
 });
@@ -574,32 +613,22 @@ const totalSteps = 5;
 
 // Fonction pour démarrer un devis avec un modèle spécifique
 function startDevisWithMode(modele) {
-    window.devisPreset = {
+    const preset = {
         modele_service: modele,
         types_projet: [],
         fonctionnalites: [],
         coordonnees: {}
     };
-    
-    // Naviguer vers le formulaire de devis
-    router('devis');
-    
-    // Pré-remplir automatiquement l'étape 5
-    setTimeout(() => {
-        if (window.devisPreset.modele_service) {
-            const radio = document.querySelector(`input[name="modele_service"][value="${window.devisPreset.modele_service}"]`);
-            if (radio) {
-                radio.checked = true;
-                // Mettre en évidence visuellement
-                const labelId = modele === 'developpement_unique' ? 'label-developpement-unique' : 'label-abonnement-tout-inclus';
-                const label = document.getElementById(labelId);
-                if (label) {
-                    label.style.borderColor = modele === 'developpement_unique' ? '#00F0FF' : '#8B5CF6';
-                    label.style.background = modele === 'developpement_unique' ? 'rgba(0, 240, 255, 0.05)' : 'rgba(139, 92, 246, 0.05)';
-                }
-            }
-        }
-    }, 300);
+
+    window.devisPreset = preset;
+    try {
+        sessionStorage.setItem('maxsolving_devis_preset', JSON.stringify(preset));
+    } catch (e) {
+        console.warn('SessionStorage indisponible', e);
+    }
+
+    if (window.trackEvent) window.trackEvent('devis_start', { modele: modele });
+    window.location.href = '/devis/' + (modele ? `?modele=${encodeURIComponent(modele)}` : '');
 }
 
 // Fonction pour démarrer depuis le devis express
@@ -617,27 +646,28 @@ function startDevisFromExpress() {
     const fonctions = Array.from(document.querySelectorAll('input[data-express="fonction"]:checked'))
         .map(cb => cb.value);
     
-    // Stocker les données
-    window.devisPreset = {
-        modele_service: modele,
-        types_projet: types,
-        fonctionnalites: fonctions,
-        coordonnees: { nom, email }
-    };
-    
     // Valider au moins un modèle sélectionné
     if (!modele) {
         showToast('❌ Veuillez sélectionner un modèle de service (Développement Unique ou Abonnement Tout-Inclus)', 'error', 4000);
         return;
     }
-    
-    // Naviguer vers le formulaire de devis
-    router('devis');
-    
-    // Pré-remplir automatiquement après un délai
-    setTimeout(() => {
-        prefillDevisFromPreset();
-    }, 400);
+
+    // Stocker les données pour la page /devis/
+    const preset = {
+        modele_service: modele,
+        types_projet: types,
+        fonctionnalites: fonctions,
+        coordonnees: { nom, email }
+    };
+    window.devisPreset = preset;
+    try {
+        sessionStorage.setItem('maxsolving_devis_preset', JSON.stringify(preset));
+    } catch (e) {
+        console.warn('SessionStorage indisponible', e);
+    }
+
+    if (window.trackEvent) window.trackEvent('devis_start', { modele: modele, source: 'express' });
+    window.location.href = '/devis/' + (modele ? `?modele=${encodeURIComponent(modele)}` : '');
 }
 
 // Fonction pour pré-remplir le formulaire à partir des données présélectionnées
@@ -710,11 +740,9 @@ function getFonctionnaliteLabel(value) {
     const labels = {
         'formulaire_contact': 'Formulaire de contact',
         'paiement_online': 'Paiement en ligne',
-        'chatbot_whatsapp': 'Chatbot WhatsApp',
-        'reservation_rdv': 'Système de réservation/RDV',
-        'formulaire_contact': 'Formulaire de contact',
         'paiement_en_ligne': 'Paiement en ligne',
-        'chatbot_whatsapp': 'Chatbot WhatsApp'
+        'chatbot_whatsapp': 'Chatbot WhatsApp',
+        'reservation_rdv': 'Système de réservation/RDV'
     };
     return labels[value] || value;
 }
@@ -960,8 +988,30 @@ function showErrorNotification() {
 // === INITIALIZATION ===
 document.addEventListener('DOMContentLoaded', function() {
     console.log('✅ MaxSolving - Système initialisé avec succès');
-    
-    // Initialiser le chat
+
+    // Restaurer un devis préparé depuis l'accueil ou un CTA.
+    try {
+        const saved = sessionStorage.getItem('maxsolving_devis_preset');
+        if (saved) {
+            window.devisPreset = JSON.parse(saved);
+        }
+    } catch (e) {
+        console.warn('Preset devis illisible', e);
+    }
+
+    // Lien direct /devis/?modele=abonnement_tout_inclus
+    const params = new URLSearchParams(window.location.search);
+    const modele = params.get('modele');
+    if (modele && ['developpement_unique', 'abonnement_tout_inclus'].includes(modele)) {
+        window.devisPreset = window.devisPreset || {};
+        window.devisPreset.modele_service = modele;
+    }
+
+    if (document.getElementById('devis-form') && window.devisPreset) {
+        setTimeout(prefillDevisFromPreset, 150);
+    }
+
+    // Initialiser l'ancien chat (conservé pour compatibilité).
     const chatInput = document.getElementById('chat-input');
     if (chatInput) {
         chatInput.addEventListener('keypress', function(e) {

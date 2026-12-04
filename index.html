@@ -8,25 +8,17 @@
     />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <!-- ==================== TITRE OPTIMISÉ 2025 ==================== -->
-    <title>
-      MaxSolving | Développement Web & Automation IA en Tunisie 🚀 Agence
-      Digitale Innovante
-    </title>
+    <title>MaxSolving | Agence Web & Automation IA en Tunisie</title>
     <!-- ==================== PRELOAD CRITIQUES (Core Web Vitals) ==================== -->
     <link rel="preload" as="style" href="css/style.css" />
     <link rel="preload" as="script" href="js/script.js" />
-    <!-- ==================== ALTERNATE HREFLANG (si multilingue) ==================== -->
+    <!-- ==================== ALTERNATE HREFLANG ==================== -->
     <link rel="alternate" hreflang="fr" href="https://maxsolving.com/" />
-    <link rel="alternate" hreflang="fr-tn" href="https://maxsolving.com/" />
     <link rel="alternate" hreflang="x-default" href="https://maxsolving.com/" />
     <!-- ==================== META SEO PRINCIPALES ==================== -->
     <meta
       name="description"
-      content="MaxSolving : Agence de développement web et automation IA en Tunisie. 20+ projets livrés — WordPress, PHP, Next.js, E-commerce, Chatbots WhatsApp, n8n. Devis gratuit 24h ⚡ Services internationaux (France, Belgique, Tunisie)."
-    />
-    <meta
-      name="keywords"
-      content="développement web tunisie, agence web tunisie, création site internet tunis, wordpress tunisie, automation ia, chatbot whatsapp, n8n tunisie, site ecommerce tunisie, agence digitale tunis, développeur web tunisien, maxsolving, création site web belgique, agence web france, php tunisie, next.js tunisie, site vitrine tunisie, portfolio agence web"
+      content="Agence web à Tunis : sites WordPress, e-commerce, applications sur-mesure et automatisation IA (chatbots WhatsApp, n8n). Devis gratuit sous 24h."
     />
 
     <meta name="author" content="MaxSolving - Agence Web Tunisie" />
@@ -50,11 +42,11 @@
     <meta property="og:site_name" content="MaxSolving" />
     <meta
       property="og:title"
-      content="MaxSolving | Développement Web & Automation IA - Agence Digitale Tunisie"
+      content="MaxSolving | Agence Web & Automation IA en Tunisie"
     />
     <meta
       property="og:description"
-      content="Agence de développement web et automation IA basée à Tunis. Sites WordPress, E-commerce, Chatbots intelligents, n8n. Solutions sur-mesure pour PME et startups 🚀"
+      content="Sites WordPress, e-commerce, applications sur-mesure et automatisation IA à Tunis. Chatbots WhatsApp, workflows n8n et SEO. Devis gratuit sous 24h."
     />
     <meta property="og:url" content="https://maxsolving.com/" />
     <meta
@@ -78,11 +70,11 @@
     <meta name="twitter:creator" content="@maxsolving" />
     <meta
       name="twitter:title"
-      content="MaxSolving | Développement Web & Automation IA Tunisie et International"
+      content="MaxSolving | Agence Web & Automation IA en Tunisie"
     />
     <meta
       name="twitter:description"
-      content="Agence digitale tunisienne, internationale spécialisée en développement web WordPress, automation IA et chatbots. Services professionnels pour PME 🚀"
+      content="Développement web, e-commerce, SEO et automatisation IA à Tunis. Chatbots WhatsApp, n8n, applications sur-mesure. Devis gratuit sous 24h."
     />
     <meta
       name="twitter:image"
@@ -151,6 +143,13 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="msapplication-TileImage" content="/img/mstile-144x144.png" />
     <meta name="theme-color" content="#030014" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="application-name" content="MaxSolving" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MaxSolving" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -166,32 +165,33 @@
       name="google-site-verification"
       content="Is87FvPgYYeKAlwJX4Z438uNIpkyxUDU4s50rtTf1go"
     />
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-2SQ2J1C0BY"
-    ></script>
+    <!-- Google tag (gtag.js) + Consent Mode v2 -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
+      // Par défaut, aucun cookie de mesure n'est posé avant le consentement.
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+      });
       gtag("js", new Date());
-
-      gtag("config", "G-2SQ2J1C0BY");
+      gtag("config", "G-2SQ2J1C0BY", { anonymize_ip: true });
     </script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-2SQ2J1C0BY"
+    ></script>
 
     <!-- Tailwind CSS (Via CDN pour développement rapide) -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Swiper CSS -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-    />
-
     <!-- Vos Styles Personnalisés -->
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=2026.12" />
+    <link rel="stylesheet" href="css/pages.css?v=2026.12" />
 
     <!-- Configuration Tailwind -->
     <script>
@@ -220,19 +220,36 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
+        "@type": ["Organization", "ProfessionalService"],
         "@id": "https://maxsolving.com/#organization",
         "name": "MaxSolving",
         "url": "https://maxsolving.com/",
         "logo": "https://maxsolving.com/img/logo2.png",
         "image": "https://maxsolving.com/img/og-image-1200x630.png",
-        "description": "Agence de développement web et automation IA basée en Tunisie. Spécialisée en création de sites WordPress, e-commerce, chatbots WhatsApp et workflows n8n.",
+        "description": "Agence de développement web et automation IA basée à Tunis. Spécialisée en création de sites WordPress, e-commerce, applications sur-mesure, chatbots WhatsApp, workflows n8n et SEO.",
+        "email": "contact@maxsolving.com",
+        "telephone": "+216-26-067-067",
+        "priceRange": "€€",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Tunis",
           "addressRegion": "Tunis",
           "addressCountry": "TN"
         },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 36.8065,
+          "longitude": 10.1815
+        },
+        "areaServed": [
+          { "@type": "Country", "name": "Tunisie" },
+          { "@type": "Country", "name": "France" },
+          { "@type": "Country", "name": "Belgique" }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/maxsolving/",
+          "https://www.facebook.com/61585848775267/"
+        ],
         "contactPoint": [
           {
             "@type": "ContactPoint",
@@ -346,6 +363,54 @@
         }
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Combien de temps pour créer un site web ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Un site vitrine demande généralement 2 à 10 jours, un site e-commerce 10 à 20 jours, et une application sur-mesure à partir d'un mois. Une accélération est possible sur demande."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Proposez-vous l'hébergement ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. Nous proposons une option DIY où nous vous aidons à choisir et acheter votre hébergement, ou une option tout-inclus avec un hébergement premium géré par MaxSolving."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Et si je ne sais pas ce dont j'ai besoin ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nous offrons une consultation gratuite de 45 minutes pour analyser vos besoins, votre marché et vos concurrents, puis proposer la solution la plus adaptée."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quelle est votre politique de révisions et modifications ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Les modifications sont illimitées pendant le développement. Nous travaillons en cycles de feedback : vous voyez le site évoluer, demandez des ajustements, et nous les implémentons sous 24 à 48 heures jusqu'à satisfaction."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Que se passe-t-il après la livraison ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Une formation gratuite d'une heure est incluse, ainsi qu'un mois de support technique. Une maintenance mensuelle optionnelle couvre les mises à jour, les sauvegardes et la sécurité."
+            }
+          }
+        ]
+      }
+    </script>
     <!-- Toastify pour les notifications -->
     <link
       rel="stylesheet"
@@ -364,72 +429,53 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-20">
           <!-- Logo -->
-          <div class="flex-shrink-0 cursor-pointer" onclick="router('home')">
+          <a href="/" class="flex-shrink-0" aria-label="MaxSolving — Accueil">
             <div class="flex items-center gap-2">
               <img
                 src="img/logo2.png"
-                alt="MaxSolving - Développement Web & Automation IA"
+                alt="MaxSolving - Agence web et automation IA à Tunis"
+                width="194"
+                height="40"
                 class="h-10 w-auto transition-transform hover:scale-105"
               />
             </div>
-          </div>
+          </a>
 
           <!-- Desktop Menu -->
           <div class="hidden md:block">
             <div class="ml-10 flex items-baseline space-x-4 lg:space-x-6">
               <a
-                href="#"
-                onclick="router('home')"
+                href="/"
                 class="hover:text-primary transition-colors px-2 py-2 rounded-md text-xs lg:text-sm font-medium font-tech uppercase tracking-wide whitespace-nowrap"
                 >Accueil</a
               >
               <a
-                href="#"
-                onclick="router('services')"
+                href="/services/"
                 class="hover:text-primary transition-colors px-2 py-2 rounded-md text-xs lg:text-sm font-medium font-tech uppercase tracking-wide whitespace-nowrap"
                 >Services</a
               >
               <a
-                href="#"
-                onclick="router('portfolio')"
+                href="/portfolio/"
                 class="hover:text-primary transition-colors px-2 py-2 rounded-md text-xs lg:text-sm font-medium font-tech uppercase tracking-wide whitespace-nowrap"
                 >Portfolio</a
               >
               <a
-                href="#"
-                onclick="router('about')"
+                href="/agence/"
                 class="hover:text-primary transition-colors px-2 py-2 rounded-md text-xs lg:text-sm font-medium font-tech uppercase tracking-wide whitespace-nowrap"
                 >À Propos</a
               >
               <a
-                href="#"
-                onclick="router('contact')"
+                href="/contact/"
                 class="hover:text-primary transition-colors px-2 py-2 rounded-md text-xs lg:text-sm font-medium font-tech uppercase tracking-wide whitespace-nowrap"
                 >Contact</a
               >
               <a
-                href="#"
-                target="_blank"
-                class="hover:text-secondary transition-colors px-2 py-2 rounded-md text-xs lg:text-sm font-medium font-tech uppercase tracking-wide flex items-center gap-1 whitespace-nowrap"
+                href="/blog/"
+                class="hover:text-secondary transition-colors px-2 py-2 rounded-md text-xs lg:text-sm font-medium font-tech uppercase tracking-wide whitespace-nowrap"
+                >Blog</a
               >
-                Blog
-                <svg
-                  class="w-3 h-3"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                  ></path>
-                </svg>
-              </a>
               <a
-                href="#"
-                onclick="router('devis')"
+                href="/devis/"
                 class="btn-neon bg-primary/10 border border-primary text-primary px-3 py-2 rounded-sm font-tech font-bold uppercase text-xs tracking-widest hover:bg-primary hover:text-bgDark transition-all whitespace-nowrap"
               >
                 Devis
@@ -440,7 +486,11 @@
           <!-- Mobile menu button -->
           <div class="-mr-2 flex md:hidden">
             <button
+              id="mobile-menu-button"
               onclick="toggleMobileMenu()"
+              aria-label="Ouvrir le menu"
+              aria-controls="mobile-menu"
+              aria-expanded="false"
               class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none"
             >
               <svg
@@ -472,6 +522,7 @@
       <div id="mobile-menu" class="md:hidden">
         <button
           onclick="toggleMobileMenu()"
+          aria-label="Fermer le menu"
           class="absolute top-6 right-6 text-white z-50"
         >
           <svg
@@ -491,58 +542,37 @@
 
         <div class="flex flex-col space-y-6 mt-8">
           <a
-            href="#"
-            onclick="router('home'); toggleMobileMenu()"
+            href="/"
             class="text-white hover:text-primary text-lg font-medium font-tech py-3 border-b border-white/10"
             >Accueil</a
           >
           <a
-            href="#"
-            onclick="router('services'); toggleMobileMenu()"
+            href="/services/"
             class="text-white hover:text-primary text-lg font-medium font-tech py-3 border-b border-white/10"
             >Services</a
           >
           <a
-            href="#"
-            onclick="router('portfolio'); toggleMobileMenu()"
+            href="/portfolio/"
             class="text-white hover:text-primary text-lg font-medium font-tech py-3 border-b border-white/10"
             >Portfolio</a
           >
           <a
-            href="#"
-            onclick="router('about'); toggleMobileMenu()"
+            href="/agence/"
             class="text-white hover:text-primary text-lg font-medium font-tech py-3 border-b border-white/10"
             >À Propos</a
           >
           <a
-            href="#"
-            onclick="router('contact'); toggleMobileMenu()"
+            href="/contact/"
             class="text-white hover:text-primary text-lg font-medium font-tech py-3 border-b border-white/10"
             >Contact</a
           >
           <a
-            href="https://blog.maxsolving.com"
-            target="_blank"
-            class="text-white hover:text-secondary text-lg font-medium font-tech py-3 border-b border-white/10 flex items-center gap-2"
+            href="/blog/"
+            class="text-white hover:text-secondary text-lg font-medium font-tech py-3 border-b border-white/10"
+            >Blog</a
           >
-            Blog
-            <svg
-              class="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-              />
-            </svg>
-          </a>
           <a
-            href="#"
-            onclick="router('devis'); toggleMobileMenu()"
+            href="/devis/"
             class="text-primary border-2 border-primary text-center text-lg font-medium font-tech py-3 mt-4 rounded-lg hover:bg-primary hover:text-black transition-all"
           >
             Demander un Devis
@@ -580,13 +610,13 @@
             </p>
             <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
               <button
-                onclick="router('devis')"
+                onclick="window.location.href='/devis/'"
                 class="btn-neon bg-primary text-black px-8 py-4 rounded font-tech font-bold uppercase tracking-widest hover:bg-white transition-colors"
               >
                 Lancer mon projet
               </button>
               <button
-                onclick="router('services')"
+                onclick="window.location.href='/services/'"
                 class="px-8 py-4 rounded border border-white/20 text-white font-tech font-bold uppercase tracking-widest hover:bg-white/5 transition-colors"
               >
                 Nos Services
@@ -633,7 +663,7 @@
               <!-- Service 1 - Développement Web -->
               <div
                 class="glass-card p-8 rounded-xl relative group cursor-pointer"
-                onclick="router('services')"
+                onclick="window.location.href='/services/'"
               >
                 <div
                   class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity"
@@ -667,7 +697,7 @@
               <!-- Service 2 - Automation & IA -->
               <div
                 class="glass-card p-8 rounded-xl relative group cursor-pointer"
-                onclick="router('services')"
+                onclick="window.location.href='/services/'"
               >
                 <div
                   class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity"
@@ -700,7 +730,7 @@
               <!-- Service 3 - SEO & Branding -->
               <div
                 class="glass-card p-8 rounded-xl relative group cursor-pointer"
-                onclick="router('services')"
+                onclick="window.location.href='/services/'"
               >
                 <div
                   class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity"
@@ -734,7 +764,7 @@
 
             <div class="text-center mt-12">
               <button
-                onclick="router('services')"
+                onclick="window.location.href='/services/'"
                 class="btn-neon border border-primary text-primary hover:bg-primary hover:text-black px-8 py-3 rounded font-tech font-bold uppercase tracking-widest transition-all"
               >
                 Voir tous nos services
@@ -890,7 +920,7 @@
 
             <div class="text-center">
               <button
-                onclick="router('portfolio')"
+                onclick="window.location.href='/portfolio/'"
                 class="btn-neon border border-secondary text-secondary hover:bg-secondary hover:text-white px-8 py-3 rounded font-tech font-bold uppercase tracking-widest transition-all"
               >
                 Voir tout le portfolio
@@ -1318,7 +1348,7 @@
             </div>
 
             <button
-              onclick="router('contact')"
+              onclick="window.location.href='/contact/'"
               class="btn-neon border-2 border-primary text-primary hover:bg-primary hover:text-black px-8 py-4 rounded font-tech font-bold uppercase tracking-widest transition-all hover-lift"
             >
               Nous Contacter
@@ -1342,13 +1372,13 @@
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
               <button
-                onclick="router('devis')"
+                onclick="window.location.href='/devis/'"
                 class="btn-neon bg-primary text-black px-8 py-4 rounded font-tech font-bold uppercase tracking-widest hover:bg-white transition-colors"
               >
                 Demander un devis
               </button>
               <button
-                onclick="router('portfolio')"
+                onclick="window.location.href='/portfolio/'"
                 class="px-8 py-4 rounded border border-white/20 text-white font-tech font-bold uppercase tracking-widest hover:bg-white/5 transition-colors"
               >
                 Voir nos réalisations
@@ -1444,7 +1474,7 @@
               </ul>
 
               <button
-                onclick="router('devis')"
+                onclick="window.location.href='/devis/'"
                 class="w-full btn-neon border border-primary text-primary hover:bg-primary hover:text-black py-3 rounded font-tech font-bold uppercase"
               >
                 Demander un devis
@@ -1524,7 +1554,7 @@
               </ul>
 
               <button
-                onclick="router('contact')"
+                onclick="window.location.href='/contact/'"
                 class="w-full btn-neon border border-secondary text-secondary hover:bg-secondary hover:text-white py-3 rounded font-tech font-bold uppercase"
               >
                 Prendre rendez-vous
@@ -1603,7 +1633,7 @@
               </ul>
 
               <button
-                onclick="router('devis')"
+                onclick="window.location.href='/devis/'"
                 class="w-full btn-neon bg-purple-500 text-white hover:bg-purple-600 py-3 rounded font-tech font-bold uppercase"
               >
                 Automatiser mon business
@@ -1720,7 +1750,7 @@
             </div>
 
             <button
-              onclick="router('devis')"
+              onclick="window.location.href='/devis/'"
               class="btn-neon bg-gradient-to-r from-primary to-secondary text-white px-10 py-4 rounded-lg font-tech font-bold uppercase text-lg tracking-wider hover:opacity-90 transition-all"
             >
               🚀 COMMENCER MON PROJET
@@ -1815,7 +1845,7 @@
               publiquement.
             </p>
             <button
-              onclick="router('devis')"
+              onclick="window.location.href='/devis/'"
               class="btn-neon border-2 border-primary text-primary hover:bg-primary hover:text-black px-8 py-4 rounded font-tech font-bold uppercase tracking-widest transition-all"
             >
               Lancer mon projet
@@ -2237,7 +2267,7 @@
                 Une autre question ? Contactez-nous directement :
               </p>
               <button
-                onclick="router('contact')"
+                onclick="window.location.href='/contact/'"
                 class="btn-neon border-2 border-primary text-primary hover:bg-primary hover:text-black px-8 py-3 rounded font-tech font-bold uppercase"
               >
                 📞 Poser ma question
@@ -2262,15 +2292,16 @@
             </p>
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-              <button
-                onclick="downloadCahierCharges()"
-                class="btn-neon bg-primary text-black px-8 py-4 rounded font-tech font-bold uppercase hover:bg-white transition-all"
+              <a
+                href="/pdf/Modele-Cahier-des-charges-web.pdf"
+                download="Modele-Cahier-des-charges-MaxSolving.pdf"
+                class="btn-neon bg-primary text-black px-8 py-4 rounded font-tech font-bold uppercase hover:bg-white transition-all inline-block"
               >
                 ⬇️ Télécharger le Cahier des Charges
-              </button>
+              </a>
 
               <button
-                onclick="router('devis')"
+                onclick="window.location.href='/devis/'"
                 class="px-8 py-4 rounded border border-white/20 text-white font-tech font-bold uppercase hover:bg-white/5 transition-all"
               >
                 📝 Remplir en ligne (Plus rapide)
@@ -2915,33 +2946,74 @@
               <h3 class="text-xl font-bold text-white mb-6 font-tech">
                 Envoyez un message
               </h3>
-              <form id="contact-form" class="space-y-6">
+              <form id="contact-form" class="space-y-6" novalidate>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-nom" class="sr-only">Nom & Prénom</label>
+                    <input
+                      type="text"
+                      id="contact-nom"
+                      name="nom"
+                      autocomplete="name"
+                      placeholder="Nom & Prénom *"
+                      class="w-full bg-black/30 border border-gray-700 rounded-lg p-4 text-white focus:border-primary focus:outline-none transition-colors"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label for="contact-email" class="sr-only">Email professionnel</label>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      name="email"
+                      autocomplete="email"
+                      placeholder="Email professionnel *"
+                      class="w-full bg-black/30 border border-gray-700 rounded-lg p-4 text-white focus:border-primary focus:outline-none transition-colors"
+                      required
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label for="contact-sujet" class="sr-only">Sujet</label>
                   <input
                     type="text"
-                    placeholder="Nom & Prénom"
-                    class="w-full bg-black/30 border border-gray-700 rounded-lg p-4 text-white focus:border-primary focus:outline-none transition-colors"
-                    required
-                  />
-                  <input
-                    type="email"
-                    placeholder="Email professionnel"
+                    id="contact-sujet"
+                    name="sujet"
+                    placeholder="Sujet *"
                     class="w-full bg-black/30 border border-gray-700 rounded-lg p-4 text-white focus:border-primary focus:outline-none transition-colors"
                     required
                   />
                 </div>
-                <input
-                  type="text"
-                  placeholder="Sujet"
-                  class="w-full bg-black/30 border border-gray-700 rounded-lg p-4 text-white focus:border-primary focus:outline-none transition-colors"
-                  required
-                />
-                <textarea
-                  rows="6"
-                  placeholder="Décrivez votre projet..."
-                  class="w-full bg-black/30 border border-gray-700 rounded-lg p-4 text-white focus:border-primary focus:outline-none transition-colors"
-                  required
-                ></textarea>
+                <div>
+                  <label for="contact-message" class="sr-only">Message</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="6"
+                    placeholder="Décrivez votre projet... *"
+                    class="w-full bg-black/30 border border-gray-700 rounded-lg p-4 text-white focus:border-primary focus:outline-none transition-colors"
+                    required
+                  ></textarea>
+                </div>
+                <label for="contact-consent" class="flex items-start gap-3 text-sm text-gray-400">
+                  <input
+                    type="checkbox"
+                    id="contact-consent"
+                    name="consentement"
+                    class="mt-1 h-4 w-4 rounded border-gray-600 bg-black/30 text-primary focus:ring-primary"
+                    required
+                  />
+                  <span>
+                    J’accepte que mes informations soient utilisées pour répondre à ma demande.
+                    Voir la <a href="/politique-confidentialite/" class="text-primary underline">politique de confidentialité</a>.
+                  </span>
+                </label>
+                <!-- Piège anti-spam : invisible pour les humains -->
+                <div class="hidden" aria-hidden="true">
+                  <label for="contact-website">Site web</label>
+                  <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" />
+                </div>
+                <p id="contact-status" class="text-sm hidden" role="status" aria-live="polite"></p>
                 <button
                   type="submit"
                   class="btn-neon bg-primary text-black px-8 py-4 rounded font-tech font-bold uppercase tracking-widest hover:bg-white transition-colors w-full"
@@ -3037,19 +3109,25 @@
                     <h4 class="font-bold text-white">Réseaux Sociaux</h4>
                     <div class="flex gap-4 mt-2">
                       <a
-                        href="#"
+                        href="https://www.facebook.com/61585848775267/"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         class="text-gray-400 hover:text-blue-400 transition-colors"
-                        >LinkedIn</a
+                        >Facebook</a
                       >
                       <a
-                        href="#"
-                        class="text-gray-400 hover:text-gray-300 transition-colors"
-                        >GitHub</a
-                      >
-                      <a
-                        href="#"
+                        href="https://www.instagram.com/maxsolving/"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         class="text-gray-400 hover:text-pink-500 transition-colors"
                         >Instagram</a
+                      >
+                      <a
+                        href="https://wa.me/21626067067"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-gray-400 hover:text-green-500 transition-colors"
+                        >WhatsApp</a
                       >
                     </div>
                   </div>
@@ -3065,7 +3143,7 @@
                   Obtenez une estimation en 2 minutes
                 </p>
                 <button
-                  onclick="router('devis')"
+                  onclick="window.location.href='/devis/'"
                   class="btn-neon bg-transparent border border-primary text-primary hover:bg-primary hover:text-black px-6 py-2 rounded text-sm font-bold uppercase transition-all w-full"
                 >
                   Demander un devis
@@ -3075,29 +3153,126 @@
           </div>
         </div>
       </section>
+
+      <!-- Ressources / Blog -->
+      <section id="ressources" class="py-16 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+            <div>
+              <p class="text-primary font-tech text-xs uppercase tracking-widest mb-2">Ressources</p>
+              <h2 class="text-3xl font-bold text-white font-tech">Guides pratiques</h2>
+              <p class="text-gray-400 mt-2 max-w-2xl">
+                Budget, choix de plateforme, automatisation : des réponses concrètes pour préparer votre projet.
+              </p>
+            </div>
+            <a href="/blog/" class="text-primary font-bold text-sm uppercase tracking-wide hover:text-white transition-colors">
+              Tous les articles →
+            </a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <a href="/blog/combien-coute-site-web-tunisie/" class="glass border border-white/10 rounded-xl p-6 hover:border-primary/40 transition-colors group">
+              <p class="text-xs text-gray-500 uppercase tracking-widest mb-3">Budget &amp; conseils</p>
+              <h3 class="text-white font-bold text-lg mb-2 group-hover:text-primary transition-colors">Combien coûte un site web en Tunisie en 2026 ?</h3>
+              <p class="text-gray-400 text-sm">Fourchettes de prix, coûts cachés et questions à poser avant de signer un devis.</p>
+            </a>
+            <a href="/blog/site-vitrine-ou-ecommerce/" class="glass border border-white/10 rounded-xl p-6 hover:border-primary/40 transition-colors group">
+              <p class="text-xs text-gray-500 uppercase tracking-widest mb-3">Stratégie web</p>
+              <h3 class="text-white font-bold text-lg mb-2 group-hover:text-primary transition-colors">Site vitrine ou e-commerce : comment choisir ?</h3>
+              <p class="text-gray-400 text-sm">Comparez les objectifs, les coûts et les contraintes avant de lancer votre projet.</p>
+            </a>
+            <a href="/blog/automatisation-ia-pme-tunisie/" class="glass border border-white/10 rounded-xl p-6 hover:border-primary/40 transition-colors group">
+              <p class="text-xs text-gray-500 uppercase tracking-widest mb-3">Automation &amp; IA</p>
+              <h3 class="text-white font-bold text-lg mb-2 group-hover:text-primary transition-colors">5 tâches à automatiser dans une PME</h3>
+              <p class="text-gray-400 text-sm">Chatbot WhatsApp, relances, CRM : des automatisations rentables et accessibles.</p>
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-black/50 border-t border-white/5 py-10 mt-auto">
-      <div class="max-w-7xl mx-auto px-4 text-center">
-        <p class="text-gray-500 text-sm">
-          © 2025 MaxSolving. Tous droits réservés.
-        </p>
+    <footer class="bg-black/60 border-t border-white/10 pt-14 pb-24 md:pb-10 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+          <div>
+            <a href="/" class="inline-flex items-center gap-2 mb-4" aria-label="MaxSolving — Accueil">
+              <img src="/img/logo2.png" alt="MaxSolving" width="194" height="40" class="h-9 w-auto" loading="lazy" />
+            </a>
+            <p class="text-gray-400 text-sm leading-relaxed mb-5">
+              Agence web et automation IA à Tunis. Sites WordPress, e-commerce,
+              applications sur-mesure, chatbots WhatsApp et workflows n8n pour
+              les PME, startups et indépendants en Tunisie, France et Belgique.
+            </p>
+            <div class="flex gap-3">
+              <a href="https://www.facebook.com/61585848775267/" target="_blank" rel="noopener noreferrer" aria-label="Facebook MaxSolving" class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/40 transition-colors">f</a>
+              <a href="https://www.instagram.com/maxsolving/" target="_blank" rel="noopener noreferrer" aria-label="Instagram MaxSolving" class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/40 transition-colors">ig</a>
+              <a href="https://wa.me/21626067067" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp MaxSolving" class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/40 transition-colors">wa</a>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="text-white font-bold font-tech uppercase tracking-wider text-sm mb-4">Services</h2>
+            <ul class="space-y-2 text-sm">
+              <li><a href="/services/creation-site-web-tunisie/" class="text-gray-400 hover:text-primary transition-colors">Création de site web</a></li>
+              <li><a href="/services/ecommerce-tunisie/" class="text-gray-400 hover:text-primary transition-colors">Site e-commerce</a></li>
+              <li><a href="/services/automatisation-ia-tunisie/" class="text-gray-400 hover:text-primary transition-colors">Automatisation & IA</a></li>
+              <li><a href="/services/seo-referencement-tunisie/" class="text-gray-400 hover:text-primary transition-colors">SEO & référencement</a></li>
+              <li><a href="/services/application-web-sur-mesure/" class="text-gray-400 hover:text-primary transition-colors">Application web</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="text-white font-bold font-tech uppercase tracking-wider text-sm mb-4">Entreprise</h2>
+            <ul class="space-y-2 text-sm">
+              <li><a href="/agence/" class="text-gray-400 hover:text-primary transition-colors">À propos</a></li>
+              <li><a href="/portfolio/" class="text-gray-400 hover:text-primary transition-colors">Portfolio</a></li>
+              <li><a href="/blog/" class="text-gray-400 hover:text-primary transition-colors">Blog & guides</a></li>
+              <li><a href="/devis/" class="text-gray-400 hover:text-primary transition-colors">Demander un devis</a></li>
+              <li><a href="/contact/" class="text-gray-400 hover:text-primary transition-colors">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="text-white font-bold font-tech uppercase tracking-wider text-sm mb-4">Contact</h2>
+            <ul class="space-y-3 text-sm text-gray-400">
+              <li><a href="mailto:contact@maxsolving.com" class="hover:text-primary transition-colors">contact@maxsolving.com</a></li>
+              <li><a href="tel:+21626067067" class="hover:text-primary transition-colors">+216 26 067 067</a></li>
+              <li><a href="https://wa.me/21626067067" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">WhatsApp — réponse rapide</a></li>
+              <li>Tunis, Tunisie</li>
+              <li class="text-gray-500">Lun–Sam, 9h–19h (GMT+1)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+          <p>© 2026 MaxSolving. Tous droits réservés.</p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="/mentions-legales/" class="hover:text-primary transition-colors">Mentions légales</a>
+            <a href="/politique-confidentialite/" class="hover:text-primary transition-colors">Confidentialité</a>
+            <a href="/cookies/" class="hover:text-primary transition-colors">Cookies</a>
+            <a href="/sitemap.xml" class="hover:text-primary transition-colors">Plan du site</a>
+          </div>
+        </div>
       </div>
     </footer>
 
     <!-- Libraries externes -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
     <script>
-      // Fonction FAQ Toggle
+      // Fonction FAQ Toggle accessible
       function toggleFAQ(id) {
         const faqContent = document.getElementById("faq-" + id);
-        const button =
-          faqContent.previousElementSibling.querySelector(".text-xl");
+        if (!faqContent) return;
+        const trigger = faqContent.previousElementSibling;
+        const button = trigger.querySelector(".text-xl");
+        const isHidden = faqContent.classList.contains("hidden");
 
-        if (faqContent.classList.contains("hidden")) {
+        trigger.setAttribute("aria-expanded", String(isHidden));
+        trigger.setAttribute("aria-controls", "faq-" + id);
+        faqContent.setAttribute("role", "region");
+
+        if (isHidden) {
           faqContent.classList.remove("hidden");
           button.textContent = "−";
         } else {
@@ -3106,12 +3281,9 @@
         }
       }
 
-      // Fonction de téléchargement du cahier des charges (simulation)
+      // Téléchargement direct du cahier des charges.
       function downloadCahierCharges() {
-        alert(
-          "Cette fonctionnalité sera implémentée ultérieurement. Pour l'instant, vous pouvez utiliser le formulaire en ligne."
-        );
-        router("devis");
+        window.location.href = "/pdf/Modele-Cahier-des-charges-web.pdf";
       }
 
       // Ajouter un style pour les réponses FAQ
@@ -3135,9 +3307,13 @@
       document.head.appendChild(style);
     </script>
     <!-- Vos Scripts JS -->
-    <script src="js/script.js"></script>
-    <script src="js/sarah.js"></script>
-    <script src="js/animation.js"></script>
+    <script src="js/script.js?v=2026.12"></script>
+    <script src="js/sarah.js?v=2026.12"></script>
+    <script src="js/animation.js?v=2026.12"></script>
+    <script src="js/analytics.js?v=2026.12"></script>
+    <script src="js/consent.js?v=2026.12"></script>
+    <script src="js/site-ui.js?v=2026.12"></script>
+    <script src="js/pwa.js?v=2026.12"></script>
 
     <!-- Modal Chat IA Optimisé -->
     <!-- Sarah AI Assistant - Dynamic Island -->

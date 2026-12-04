@@ -1,1 +1,9 @@
 .DS_Store
+# Fichiers serveur / secrets — ne jamais versionner ni déployer
+configurationVPS*.txt
+.env
+.env.*
+*.log
+node_modules/
+.tmp/
+deploy-local/
