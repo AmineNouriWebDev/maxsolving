@@ -20,6 +20,45 @@ class PortfolioRenderer {
     
     // Mettre à jour le compteur de projets
     this.updateProjectCounts();
+    this.injectPortfolioStructuredData();
+  }
+
+  injectPortfolioStructuredData() {
+    const projects = this.projects.slice(0, 4);
+    if (projects.length === 0) return;
+
+    const script = document.createElement('script');
+    script.id = 'portfolio-structured-data';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      '@id': 'https://maxsolving.com/#portfolio',
+      name: 'Réalisations récentes de MaxSolving',
+      numberOfItems: projects.length,
+      itemListElement: projects.map((project, index) => {
+        const item = {
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'CreativeWork',
+            name: project.title,
+            description: project.description,
+            url: project.link,
+            image: new URL(project.imageDesktop, window.location.href).href,
+            creator: {
+              '@id': 'https://maxsolving.com/#organization'
+            },
+            keywords: project.technologies
+          }
+        };
+
+        return item;
+      })
+    });
+
+    document.getElementById(script.id)?.remove();
+    document.head.appendChild(script);
   }
   
   // Rendre les projets featured (page d'accueil)
@@ -32,6 +71,8 @@ class PortfolioRenderer {
           <img
             src="${project.imageDesktop}"
             alt="${project.title}"
+            loading="lazy"
+            decoding="async"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
@@ -40,7 +81,9 @@ class PortfolioRenderer {
           <div class="absolute top-4 right-4 w-16 h-28 bg-black rounded-lg border-2 border-white/20 overflow-hidden">
             <img
               src="${project.imageMobile}"
-              alt="Mobile view"
+              alt="${project.title} — aperçu mobile"
+              loading="lazy"
+              decoding="async"
               class="w-full h-full object-cover"
             />
           </div>
@@ -89,6 +132,8 @@ class PortfolioRenderer {
               <img
                 src="${project.imageDesktop}"
                 alt="${project.title}"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
@@ -97,7 +142,9 @@ class PortfolioRenderer {
               <div class="absolute top-4 right-4 w-16 h-28 bg-black rounded-lg border-2 border-white/20 overflow-hidden">
                 <img
                   src="${project.imageMobile}"
-                  alt="Mobile view"
+                  alt="${project.title} — aperçu mobile"
+                  loading="lazy"
+                  decoding="async"
                   class="w-full h-full object-cover"
                 />
               </div>

@@ -1,6 +1,99 @@
 // data.js - Données des projets
 const projectsData = [
-  // EXCEL DU ZERO (En premier)
+  // Réalisations récentes
+  {
+    id: 'mooramotors',
+    title: 'MOORA MOTORS',
+    subtitle: 'Concessionnaire de motos et scooters en Tunisie',
+    description: 'Site vitrine pour le distributeur officiel Haojin et Letbe, avec présentation des motos, équipements et moyens de contact.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'AOS'],
+    category: ['html'],
+    featured: true,
+    imageDesktop: 'img/projects/mooramotors/desktop.jpg',
+    imageMobile: 'img/projects/mooramotors/mobile.jpg',
+    link: 'https://mooramotors.com.tn/',
+    badge: '🏍️ MOTO',
+    badgeColor: 'red-500',
+    techColor: 'red-500',
+    modalData: {
+      title: 'MOORA MOTORS - Motos & Scooters',
+      description: 'Site vitrine du concessionnaire officiel Haojin et Letbe en Tunisie, présentant ses modèles, équipements et coordonnées.',
+      technologies: ['HTML5', 'CSS3', 'JavaScript', 'AOS'],
+      features: ['Présentation des motos Haojin et Letbe', 'Fiches modèles et équipements', 'Demande de devis', 'Coordonnées et accès WhatsApp'],
+      link: 'https://mooramotors.com.tn/',
+      results: 'Catalogue en ligne des motos, scooters et équipements distribués par Moora Motors.'
+    }
+  },
+  {
+    id: 'ustboxe',
+    title: 'UST BOXE',
+    subtitle: 'Club de boxe à Talence',
+    description: 'Site du club UST Talence Boxe : disciplines, horaires, tarifs, palmarès et réservation d’un cours d’essai gratuit.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'GSAP', 'ScrollTrigger'],
+    category: ['html'],
+    featured: true,
+    imageDesktop: 'img/projects/ustboxe/desktop.jpg',
+    imageMobile: 'img/projects/ustboxe/mobile.jpg',
+    link: 'https://ustboxe.com/',
+    badge: '🥊 SPORT',
+    badgeColor: 'red-500',
+    techColor: 'red-500',
+    modalData: {
+      title: 'UST BOXE - Club de Boxe à Talence',
+      description: 'Site de l’Union Sportive Talençaise Boxe présentant le club, ses cinq disciplines, les informations pratiques et les actualités.',
+      technologies: ['HTML5', 'CSS3', 'JavaScript', 'GSAP', 'ScrollTrigger'],
+      features: ['Présentation des disciplines', 'Horaires et tarifs', 'Palmarès et actualités', 'Contact et cours d’essai gratuit'],
+      link: 'https://ustboxe.com/',
+      results: 'Informations du club et inscription à un cours d’essai accessibles en ligne.'
+    }
+  },
+  {
+    id: 'dj-ali',
+    title: 'DJ ALI',
+    subtitle: 'DJ oriental & mixte en Nouvelle-Aquitaine',
+    description: 'Site de présentation des prestations DJ pour mariages orientaux et mixtes, événements privés et soirées en Nouvelle-Aquitaine.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Tailwind CSS', 'GSAP', 'Swiper'],
+    category: ['html'],
+    featured: true,
+    imageDesktop: 'img/projects/djali/desktop.jpg',
+    imageMobile: 'img/projects/djali/mobile.jpg',
+    link: 'https://dj-ali.com/',
+    badge: '🎧 ÉVÉNEMENTIEL',
+    badgeColor: 'amber-500',
+    techColor: 'amber-500',
+    modalData: {
+      title: 'DJ ALI - DJ Oriental & Mixte',
+      description: 'Site de présentation des services de DJ Ali, spécialisé dans l’animation de mariages orientaux et mixtes en Nouvelle-Aquitaine.',
+      technologies: ['HTML5', 'CSS3', 'JavaScript', 'Tailwind CSS', 'GSAP', 'Swiper'],
+      features: ['Présentation des prestations et événements', 'Galerie vidéo', 'Témoignages clients', 'Formulaire de réservation'],
+      link: 'https://dj-ali.com/',
+      results: 'Présentation des prestations et demandes de réservation disponibles en ligne.'
+    }
+  },
+  {
+    id: 'nova-prestige',
+    title: 'NOVA PRESTIGE',
+    subtitle: 'Bureau d’études et conseil industriel',
+    description: 'Site du bureau d’études spécialisé en faisabilité, développement de produits, industrialisation et formation technique.',
+    technologies: ['Laravel', 'PHP', 'JavaScript', 'CSS3'],
+    category: ['html', 'php', 'corporate'],
+    featured: false,
+    imageDesktop: 'img/projects/novaprestige/desktop.jpg',
+    imageMobile: 'img/projects/novaprestige/mobile.jpg',
+    link: 'https://novaprestige-industrie.fr/',
+    badge: '🏭 INDUSTRIE',
+    badgeColor: 'orange-500',
+    techColor: 'orange-500',
+    modalData: {
+      title: 'NOVA PRESTIGE - Conseil industriel',
+      description: 'Site vitrine d’un consultant en construction métallique et produits de façade, présentant ses expertises, sa méthode et ses formations.',
+      technologies: ['Laravel', 'PHP', 'JavaScript', 'CSS3'],
+      features: ['Présentation des expertises industrielles', 'Détail des étapes d’accompagnement', 'Informations sur les formations', 'Formulaire de demande de contact'],
+      link: 'https://novaprestige-industrie.fr/',
+      results: 'Présentation des services de conseil, d’études techniques et de formation.'
+    }
+  },
+  // EXCEL DU ZERO
   {
     id: 'excelduzero',
     title: 'EXCEL DU ZÉRO',

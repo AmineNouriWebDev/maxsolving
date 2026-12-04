@@ -216,58 +216,32 @@
         },
       };
     </script>
-    <!-- 1. Organization Schema -->
+    <!-- Structured data uses only verifiable organization and site details. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Organization",
+        "@id": "https://maxsolving.com/#organization",
         "name": "MaxSolving",
-        "legalName": "MaxSolving - Agence de Développement Web et Automation IA",
-        "url": "https://maxsolving.com",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://maxsolving.com/img/logo2.png",
-          "width": 250,
-          "height": 60
-        },
+        "url": "https://maxsolving.com/",
+        "logo": "https://maxsolving.com/img/logo2.png",
         "image": "https://maxsolving.com/img/og-image-1200x630.png",
         "description": "Agence de développement web et automation IA basée en Tunisie. Spécialisée en création de sites WordPress, e-commerce, chatbots WhatsApp et workflows n8n.",
-        "foundingDate": "2025",
-        "founders": [
-          {
-            "@type": "Person",
-            "name": "MaxSolving Team"
-          }
-        ],
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Tunis",
           "addressRegion": "Tunis",
           "addressCountry": "TN"
         },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "36.8065",
-          "longitude": "10.1815"
-        },
         "contactPoint": [
           {
             "@type": "ContactPoint",
             "telephone": "+216-26-067-067",
-            "contactType": "customer service",
+            "contactType": "customer support",
             "email": "contact@maxsolving.com",
-            "areaServed": ["TN", "FR", "BE", "CA", "MA"],
-            "availableLanguage": ["French", "Arabic", "English"]
+            "availableLanguage": ["fr", "ar", "en"]
           }
         ],
-        "sameAs": [
-          "https://www.linkedin.com/company/maxsolving",
-          "https://www.facebook.com/maxsolving",
-          "https://twitter.com/maxsolving",
-          "https://www.instagram.com/maxsolving",
-          "https://github.com/maxsolving"
-        ],
-        "slogan": "Solutions digitales pour un monde connecté",
         "knowsAbout": [
           "Développement Web",
           "WordPress",
@@ -282,87 +256,64 @@
       }
     </script>
 
-    <!-- 2. LocalBusiness Schema (IMPORTANT pour SEO local 2025) -->
+    <!-- Avoid markup for a missing search, mismatched FAQ answers, and one-page anchor breadcrumbs. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "MaxSolving",
-        "image": "https://maxsolving.com/img/logo2.png",
-        "@id": "https://maxsolving.com",
-        "url": "https://maxsolving.com",
-        "telephone": "+216-26-067-067",
-        "email": "contact@maxsolving.com",
-        "priceRange": "€€",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Tunis",
-          "addressLocality": "Tunis",
-          "addressRegion": "Tunis Governorate",
-          "postalCode": "1000",
-          "addressCountry": "TN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 36.8065,
-          "longitude": 10.1815
-        },
-        "openingHoursSpecification": [
+        "@graph": [
           {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-              "Sunday"
-            ],
-            "opens": "09:00",
-            "closes": "22:00"
-          }
-        ],
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "28"
-        }
-      }
-    </script>
-
-    <!-- 3. WebSite Schema avec SearchAction -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "MaxSolving",
-        "url": "https://maxsolving.com",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://maxsolving.com/recherche?q={search_term_string}"
+            "@type": "WebSite",
+            "@id": "https://maxsolving.com/#website",
+            "name": "MaxSolving",
+            "url": "https://maxsolving.com/",
+            "inLanguage": "fr",
+            "publisher": {
+              "@id": "https://maxsolving.com/#organization"
+            }
           },
-          "query-input": "required name=search_term_string"
-        }
+          {
+            "@type": "WebPage",
+            "@id": "https://maxsolving.com/#webpage",
+            "url": "https://maxsolving.com/",
+            "name": "MaxSolving | Développement Web & Automation IA en Tunisie — Agence Digitale Innovante",
+            "description": "MaxSolving : agence de développement web et d’automation IA basée à Tunis, spécialisée dans les sites web, l’e-commerce et les chatbots.",
+            "isPartOf": {
+              "@id": "https://maxsolving.com/#website"
+            },
+            "about": {
+              "@id": "https://maxsolving.com/#organization"
+            },
+            "inLanguage": "fr"
+          }
+        ]
       }
     </script>
 
-    <!-- 4. Service Schema (NOUVEAU 2025 pour AI Overviews) -->
+    <!-- Services offered by the organization -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
+        "@id": "https://maxsolving.com/#services",
         "@type": "Service",
+        "name": "Développement Web et Automation IA",
         "serviceType": "Développement Web et Automation IA",
         "provider": {
-          "@type": "Organization",
-          "name": "MaxSolving"
+          "@id": "https://maxsolving.com/#organization"
         },
-        "areaServed": {
-          "@type": "Country",
-          "name": "Tunisia"
-        },
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Tunisie"
+          },
+          {
+            "@type": "Country",
+            "name": "France"
+          },
+          {
+            "@type": "Country",
+            "name": "Belgique"
+          }
+        ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Services MaxSolving",
@@ -393,82 +344,6 @@
             }
           ]
         }
-      }
-    </script>
-
-    <!-- 5. BreadcrumbList Schema -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Accueil",
-            "item": "https://maxsolving.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Services",
-            "item": "https://maxsolving.com/#services"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Portfolio",
-            "item": "https://maxsolving.com/#portfolio"
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "name": "Contact",
-            "item": "https://maxsolving.com/#contact"
-          }
-        ]
-      }
-    </script>
-
-    <!-- 6. FAQPage Schema (SUPER IMPORTANT 2025) -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Combien de temps pour créer un site web ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Site vitrine : 2-10 jours. E-commerce : 10-20 jours. Application sur-mesure : à partir de 1 mois. Accélération possible sur demande."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Proposez-vous l'hébergement ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Oui, deux options : Option DIY où nous vous aidons à acheter votre hébergement (moins cher), ou Option Tout-inclus avec hébergement premium géré par nous (plus rapide, plus sécurisé)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quels sont vos tarifs ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Développement unique à partir de 399€ (paiement après validation) ou Abonnement tout-inclus à partir de 69€/mois. Devis personnalisé gratuit sous 24h."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Travaillez-vous avec des clients internationaux ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Oui, nous travaillons avec des clients en France, Belgique, Canada, Maroc et dans toute la francophonie. Services en ligne, paiements internationaux acceptés."
-            }
-          }
-        ]
       }
     </script>
     <!-- Toastify pour les notifications -->
@@ -3292,7 +3167,7 @@
 
           <!-- Tooltip -->
           <div
-            class="absolute -top-12 right-0 bg-black/90 backdrop-blur-md px-3 py-2 rounded-lg border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap"
+            class="pointer-events-none absolute -top-12 right-0 bg-black/90 backdrop-blur-md px-3 py-2 rounded-lg border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap"
           >
             <p class="text-xs font-tech text-primary">Sarah AI • En ligne</p>
             <div
@@ -3484,7 +3359,7 @@
           </div>
 
           <p class="text-gray-500 text-xs mt-2 text-center">
-            💡 Sarah utilise GPT-4 & la base de connaissances MaxSolving
+            💡 Sarah • Assistante intelligente &amp; base de connaissances MaxSolving
           </p>
         </div>
       </div>
