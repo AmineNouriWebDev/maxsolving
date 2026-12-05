@@ -49,34 +49,34 @@ body.site-page {
   overflow-x: hidden;
 }
 
-body.site-page h1,
-body.site-page h2,
-body.site-page h3,
-body.site-page h4,
-body.site-page .font-tech {
+:where(body.site-page) h1,
+:where(body.site-page) h2,
+:where(body.site-page) h3,
+:where(body.site-page) h4,
+:where(body.site-page) .font-tech {
   font-family: "Orbitron", "Montserrat", system-ui, sans-serif;
   letter-spacing: -0.02em;
   line-height: 1.15;
   margin-top: 0;
 }
 
-body.site-page a {
+:where(body.site-page) a {
   color: inherit;
   text-decoration: none;
 }
 
-body.site-page img {
+:where(body.site-page) img {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
-body.site-page ::selection {
+:where(body.site-page) ::selection {
   background: var(--primary);
   color: #001014;
 }
 
-body.site-page [hidden] {
+:where(body.site-page) [hidden] {
   display: none !important;
 }
 
@@ -113,11 +113,13 @@ body.site-page [hidden] {
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
+  max-width: 220px;
   z-index: 2;
 }
 
 .site-logo img {
   height: 40px;
+  max-height: 40px;
   width: auto;
   transition: transform 0.2s ease;
 }

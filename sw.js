@@ -7,7 +7,7 @@
    - jamais de cache pour les webhooks / API / formulaires
    ========================================================= */
 
-const VERSION = '2026.12.05b';
+const VERSION = '2026.12.05c';
 const STATIC_CACHE = `maxsolving-static-${VERSION}`;
 const PAGES_CACHE = `maxsolving-pages-${VERSION}`;
 const IMAGE_CACHE = `maxsolving-images-${VERSION}`;
