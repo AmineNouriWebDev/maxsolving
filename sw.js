@@ -7,7 +7,7 @@
    - jamais de cache pour les webhooks / API / formulaires
    ========================================================= */
 
-const VERSION = '2026.12.04';
+const VERSION = '2026.12.05b';
 const STATIC_CACHE = `maxsolving-static-${VERSION}`;
 const PAGES_CACHE = `maxsolving-pages-${VERSION}`;
 const IMAGE_CACHE = `maxsolving-images-${VERSION}`;
@@ -18,13 +18,12 @@ const PRECACHE = [
   '/site.webmanifest',
   '/css/pages.css',
   '/css/style.css',
+  '/js/pages.js',
   '/js/pwa.js',
   '/js/site-ui.js',
   '/img/logo2.png',
   '/img/android-chrome-192x192.png',
-  '/img/android-chrome-512x512.png',
-  '/img/apple-touch-icon.png',
-  '/favicon.ico'
+  '/img/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {

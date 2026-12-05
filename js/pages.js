@@ -9,14 +9,19 @@
     };
   }
 
+  const ICON_OPEN = '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>';
+  const ICON_CLOSE = '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>';
+
   function setMenu(open) {
     const { menu, button } = menuElements();
     if (!menu || !button) return;
 
     menu.classList.toggle('is-open', open);
+    button.classList.toggle('is-open', open);
     document.body.classList.toggle('menu-open', open);
     button.setAttribute('aria-expanded', String(open));
     button.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    button.innerHTML = open ? ICON_CLOSE : ICON_OPEN;
 
     if (open) {
       menu.querySelector('a')?.focus();
@@ -48,7 +53,7 @@
       }
     });
 
-    window.matchMedia('(min-width: 861px)').addEventListener('change', function (event) {
+    window.matchMedia('(min-width: 901px)').addEventListener('change', function (event) {
       if (event.matches) setMenu(false);
     });
   }
@@ -82,10 +87,29 @@
     });
   }
 
+  function initShareButtons() {
+    document.querySelectorAll('[data-copy-url]').forEach(function (button) {
+      button.addEventListener('click', async function () {
+        const url = button.getAttribute('data-copy-url') || window.location.href;
+        const original = button.textContent;
+        try {
+          await navigator.clipboard.writeText(url);
+          button.textContent = 'Lien copié ✓';
+          setTimeout(function () {
+            button.textContent = original;
+          }, 2200);
+        } catch (error) {
+          /* presse-papiers indisponible */
+        }
+      });
+    });
+  }
+
   function init() {
     initMenu();
     initPortfolioFilters();
     initYears();
+    initShareButtons();
   }
 
   if (document.readyState === 'loading') {

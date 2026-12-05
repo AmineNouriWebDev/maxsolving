@@ -518,3 +518,22 @@ body.menu-open {
   background: linear-gradient(to bottom, #00F0FF, #8B5CF6);
   border-radius: 3px;
 }
+
+/* ===== SHARED UI OVERRIDES (accueil) ===== */
+nav a.nav-current {
+  color: #00F0FF !important;
+}
+
+body.menu-open .mobile-cta-bar {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  body {
+    padding-bottom: 58px;
+  }
+
+  #sarah-container {
+    bottom: 72px !important;
+  }
+}

@@ -9,7 +9,7 @@ export const PHONE_DISPLAY = '+216 26 067 067';
 export const PHONE = '+21626067067';
 export const WHATSAPP = 'https://wa.me/21626067067';
 export const OG_IMAGE = `${SITE}/img/og-image-1200x630.png`;
-export const UPDATED = '2026-12-04';
+export const UPDATED = '2026-12-05';
 
 export const ORG = {
   '@type': ['Organization', 'ProfessionalService'],
@@ -96,8 +96,8 @@ const NAV = [
   { href: '/services/', label: 'Services', match: '/services' },
   { href: '/portfolio/', label: 'Portfolio', match: '/portfolio' },
   { href: '/agence/', label: 'À propos', match: '/agence' },
-  { href: '/blog/', label: 'Blog', match: '/blog' },
-  { href: '/contact/', label: 'Contact', match: '/contact' }
+  { href: '/contact/', label: 'Contact', match: '/contact' },
+  { href: '/blog/', label: 'Blog', match: '/blog' }
 ];
 
 function isCurrent(pathname, item) {
@@ -129,10 +129,11 @@ export function header(pathname) {
     </div>
   </header>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Navigation mobile">
-    ${NAV.map((item) => `<a href="${item.href}"${isCurrent(pathname, item) ? ' aria-current="page"' : ''}>${item.label}</a>`).join('\n    ')}
-    <a href="/devis/">Demander un devis</a>
-    <a href="/contact/">Contact</a>
-    <a href="https://wa.me/21626067067" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    ${NAV.map((item) => `<a href="${item.href}"${isCurrent(pathname, item) ? ' class="nav-current" aria-current="page"' : ''}>${item.label}</a>`).join('\n    ')}
+    <div class="mobile-nav__actions">
+      <a class="nav-cta" href="/devis/">Demander un devis gratuit</a>
+      <a class="nav-whatsapp" href="https://wa.me/21626067067" target="_blank" rel="noopener noreferrer">Discuter sur WhatsApp</a>
+    </div>
   </nav>`;
 }
 
@@ -326,7 +327,7 @@ export function layout({
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/pages.css?v=2026.12" />
+  <link rel="stylesheet" href="/css/pages.css?v=2026.12.05" />
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
@@ -351,11 +352,11 @@ export function layout({
 ${body}
   </main>
   ${footer()}
-  <script src="/js/analytics.js?v=2026.12"></script>
-  <script src="/js/consent.js?v=2026.12"></script>
-  <script src="/js/site-ui.js?v=2026.12"></script>
-  <script src="/js/pages.js?v=2026.12"></script>
-  <script src="/js/pwa.js?v=2026.12"></script>
+  <script src="/js/analytics.js?v=2026.12.05"></script>
+  <script src="/js/consent.js?v=2026.12.05"></script>
+  <script src="/js/site-ui.js?v=2026.12.05"></script>
+  <script src="/js/pages.js?v=2026.12.05"></script>
+  <script src="/js/pwa.js?v=2026.12.05"></script>
   ${extraScripts}
 </body>
 </html>

@@ -904,23 +904,34 @@ export function blogPage() {
   const description =
     'Guides pratiques sur la création de site web, le e-commerce, le SEO et l’automatisation IA en Tunisie. Conseils concrets pour les PME et indépendants.';
 
+  const categories = [...new Set(articles.map((a) => a.category))];
+
   const body = `
   ${hero({
     crumbs: [{ name: 'Accueil', href: '/' }, { name: 'Blog' }],
     eyebrow: 'Ressources',
     h1: 'Conseils web, e-commerce et <span class="grad">automatisation IA</span>',
     lead:
-      'Des guides pratiques pour comprendre les coûts, choisir la bonne solution et éviter les erreurs qui coûtent du temps et de l’argent.',
+      'Des guides pratiques pour comprendre les coûts, améliorer votre référencement Google, choisir la bonne solution et éviter les erreurs qui coûtent du temps et de l’argent.',
     actions: `<a class="btn btn--primary" href="/devis/">Passer à l’action</a>`,
-    points: ['Articles en français', 'Conseils concrets', 'Pour PME et indépendants']
+    points: [`${articles.length} guides pratiques`, 'Conseils concrets', 'Pour PME et indépendants']
   })}
 
   <section class="section">
     <div class="container">
+      <div class="filters" role="group" aria-label="Filtrer les articles par thème">
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Tous (${articles.length})</button>
+        ${categories
+          .map(
+            (cat) =>
+              `<button type="button" class="filter-btn" data-filter="${cat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}" aria-pressed="false">${cat}</button>`
+          )
+          .join('\n        ')}
+      </div>
       <div class="blog-grid">
         ${articles
           .map(
-            (article) => `<article class="article-card">
+            (article) => `<article class="article-card" data-category="${article.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}">
           <div class="article-card__meta"><span>${article.category}</span><span>${article.reading} de lecture</span><span>${article.date}</span></div>
           <h2>${article.title}</h2>
           <p>${article.excerpt}</p>
@@ -974,6 +985,10 @@ export function articlePage(article) {
     { name: article.title }
   ];
 
+  const relatedArticles = articles.filter((item) => item.slug !== article.slug).slice(0, 2);
+  const shareUrl = encodeURIComponent(url(pathname));
+  const shareTitle = encodeURIComponent(article.title);
+
   const body = `
   <section class="page-hero">
     <div class="container">
@@ -995,6 +1010,31 @@ export function articlePage(article) {
         ${article.body}
         <h2>Questions fréquentes</h2>
         ${faqBlock(article.faq)}
+        <div class="share-bar" aria-label="Partager cet article">
+          <span class="share-bar__label">Partager ce guide :</span>
+          <a class="share-bar__btn" href="https://wa.me/?text=${shareTitle}%20${shareUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="share-bar__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <button type="button" class="share-bar__btn" data-copy-url="${url(pathname)}">Copier le lien</button>
+        </div>
+        ${
+          relatedArticles.length
+            ? `<div class="related-articles">
+          <h2>À lire aussi</h2>
+          <div class="grid grid--2">
+            ${relatedArticles
+              .map(
+                (rel) => `<a class="card card--link" href="/blog/${rel.slug}/">
+              <span class="badge badge--primary">${rel.category}</span>
+              <h3>${rel.title}</h3>
+              <p>${rel.excerpt}</p>
+              <span class="card__link">Lire le guide →</span>
+            </a>`
+              )
+              .join('\n            ')}
+          </div>
+        </div>`
+            : ''
+        }
         <div class="article-footer">
           <div class="cta-band">
             <h2>Un projet en tête ?</h2>
